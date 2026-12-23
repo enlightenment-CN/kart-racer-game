@@ -1,6 +1,7 @@
-// Sunny Circuit Kart entry program (Node 22, standard library only).
-// Copies the static game and its screenshots to the output directory and
-// writes dossier.json for the judge with the vendored make.fun library.
+// Sunny Circuit Kart — make.fun entry program (Node 22, standard library only).
+// Stages the single-file Canvas game (game/index.html), its four 1280x720
+// screenshots and a dossier.json for the judge.  The make.fun library in
+// vendor/makefun-game.ts is the kit's copy, unchanged.
 // Local run: mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
 
 import { cpSync, existsSync, mkdirSync, writeFileSync } from 'node:fs';
@@ -26,5 +27,7 @@ const caps: DossierCaps = {
   game_path_max_bytes: 1000,
 };
 
-writeFileSync(join(outputDir, 'dossier.json'), buildDossier(outputDir, caps));
-console.log('Sunny Circuit Kart dossier written to', join(outputDir, 'dossier.json'));
+const dossierPath = join(outputDir, 'dossier.json');
+writeFileSync(dossierPath, buildDossier(outputDir, caps));
+console.log('Sunny Circuit Kart: game, screenshots and dossier staged at', outputDir);
+console.log('Dossier written to', dossierPath);
